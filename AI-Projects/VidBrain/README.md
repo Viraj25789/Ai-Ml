@@ -1,175 +1,135 @@
-
-# VidBrain — YouTube Video AI Assistant
+# VidBrain — YouTube Learning Assistant
 
 ![VidBrain tests](https://github.com/Viraj25789/Ai-Ml/actions/workflows/vidbrain-tests.yml/badge.svg)
 
-VidBrain is a Retrieval-Augmented Generation (RAG) application that lets users ask questions about YouTube videos. It extracts the video transcript, converts it into searchable chunks, and uses AI to generate answers based on the video content.
+**VidBrain turns a YouTube lesson into a searchable AI study space.** Add a video, let it prepare the transcript, and ask questions in natural language.
 
-**[Open the live VidBrain demo](https://hhq5vnpgvfnttshni3fgrl.streamlit.app/)**
+<p align="center"><a href="https://hhq5vnpgvfnttshni3fgrl.streamlit.app/"><strong>🚀 Open the live VidBrain app</strong></a></p>
 
-## Features
+## What you can do
 
-- Fetches existing YouTube captions through Supadata first, then automatically switches to FreeTranscriptAPI when Supadata is quota-limited or temporarily unavailable.
-- Splits transcripts into smaller searchable chunks.
-- Uses Hugging Face embeddings and FAISS for semantic search.
-- Uses Groq LLM to answer questions from retrieved transcript content.
-- Maintains chat history during the session.
-- Uses an in-memory vector store; no external database required.
+- Ask questions about a YouTube video's transcript.
+- Use automatic transcript retrieval with Supadata as the primary provider.
+- Automatically fall back to FreeTranscriptAPI when Supadata is unavailable, quota-limited, or has no native captions.
+- Paste a transcript manually when automatic retrieval is unavailable.
+- Ask follow-up questions using conversation history.
+- Get answers designed to stay grounded in the supplied transcript.
 
-## How It Works
+## How it works
 
-```text
-YouTube Video URL
-       |
-       v
-Extract Transcript
-       |
-       v
-Split into Text Chunks
-       |
-       v
-Generate Embeddings
-       |
-       v
-Store in FAISS
-       |
-       v
-Retrieve Relevant Chunks
-       |
-       v
-Groq LLM
-       |
-       v
-Generate Answer
-```
+1. **Get the transcript:** Supadata is tried first; FreeTranscriptAPI is the backup.
+2. **Prepare the lesson:** LangChain splits the transcript into overlapping sections.
+3. **Create semantic search:** Hugging Face embeddings are indexed in FAISS.
+4. **Answer questions:** relevant sections are retrieved and passed to the Groq language model.
+5. **Continue learning:** chat history helps interpret follow-up questions.
 
-## Tech Stack
+## Tech stack
 
-| Component | Technology |
+| Area | Technology |
 |---|---|
-| Application | Streamlit |
-| Programming Language | Python |
-| RAG Framework | LangChain |
-| Embeddings | Hugging Face |
-| Vector Database | FAISS |
-| LLM Provider | Groq |
-| Primary Transcript Provider | Supadata (native captions) |
-| Backup Transcript Provider | FreeTranscriptAPI (automatic failover) |
+| UI | Streamlit |
+| Language | Python |
+| RAG orchestration | LangChain |
+| Embeddings | Hugging Face paraphrase-multilingual-MiniLM-L12-v2 |
+| Vector search | FAISS |
+| LLM | Groq openai/gpt-oss-20b |
+| Primary transcript provider | Supadata (native captions) |
+| Backup transcript provider | FreeTranscriptAPI |
 
-**Embedding Model:** `paraphrase-multilingual-MiniLM-L12-v2`
+## Project structure
 
-**LLM Model:** `openai/gpt-oss-20b`
-
-## Project Structure
-
-```text
+~~~text
 VidBrain/
 ├── app.py
 ├── rag_engine.py
 ├── requirements.txt
 ├── README.md
+├── tests/
+│   └── test_vidbrain.py
 └── utils/
+    ├── chat_history.py
     ├── extract_vid_id.py
     └── transcript.py
-```
+~~~
 
-## Run Locally
+## Run locally
 
 ### 1. Clone the repository
 
-```bash
+~~~bash
 git clone https://github.com/Viraj25789/Ai-Ml.git
 cd Ai-Ml/AI-Projects/VidBrain
-```
+~~~
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
-```bash
-python -m venv venv
-```
+Windows:
 
-Activate it on Windows:
-
-```bash
-venv\Scripts\activate
-```
+~~~powershell
+python -m venv .venv
+.venv\\Scripts\\activate
+~~~
 
 ### 3. Install dependencies
 
-```bash
-pip install -r requirements.txt
-```
+~~~bash
+python -m pip install -r requirements.txt
+~~~
 
 ### 4. Configure API keys
 
-Get an API key from [Groq Console](https://console.groq.com/).
+Create .streamlit/secrets.toml inside the VidBrain folder:
 
-In PowerShell, create the Streamlit configuration folder and file:
-
-```powershell
-New-Item -ItemType Directory -Force .streamlit
-notepad .streamlit/secrets.toml
-```
-
-Add this line to the file:
-
-```toml
+~~~toml
 GROQ_API_KEY = "your-groq-api-key"
 SUPADATA_API_KEY = "your-supadata-api-key"
-```
+~~~
 
-Save the file.
+- Groq provides answer generation.
+- Supadata is the preferred transcript provider.
+- If Supadata is not configured, VidBrain attempts the FreeTranscriptAPI backup.
+- Never commit real keys or the .streamlit/secrets.toml file to GitHub.
 
-**Important:** Never commit your real API key to GitHub.
+### 5. Start the app
 
-### 5. Run the application
-
-```bash
+~~~bash
 streamlit run app.py
-```
+~~~
 
-Open the local address shown in your terminal, usually:
+Open the local URL printed in the terminal (usually http://localhost:8501).
 
-`http://localhost:8501`
-
-
-## Run automated tests
+## Run tests
 
 From the VidBrain directory:
 
-```bash
+~~~bash
 python -m unittest discover -s tests -v
-```
+~~~
 
-GitHub Actions runs this test suite from the repository-level workflow at [the VidBrain workflow](../../.github/workflows/vidbrain-tests.yml).
+The test suite mocks external transcript-provider calls. It checks supported YouTube URL formats, chat-history conversion, successful transcript retrieval, provider failover, and provider error handling. Tests do not require live provider requests or a Groq key.
 
-The tests cover supported YouTube URL formats, invalid URLs, transcript extraction, empty transcripts and transcript-fetch failures. They mock external transcript calls, so tests do not need a live YouTube request or Groq API key.
+GitHub Actions runs the tests automatically: [VidBrain test workflow](../../.github/workflows/vidbrain-tests.yml).
 
-## Streamlit Cloud Deployment
+## Deploy on Streamlit Community Cloud
 
-1. Push the project to GitHub.
-2. Create a new app on [Streamlit Community Cloud](https://share.streamlit.io/).
-3. Select the repository and branch.
-4. Set the main file path to:
+1. Connect the GitHub repository to Streamlit Community Cloud.
+2. Select the main branch.
+3. Set the app's main file path to AI-Projects/VidBrain/app.py.
+4. Add the required keys in the app's Settings → Secrets:
 
-   `AI-Projects/VidBrain/app.py`
-
-5. Open the app's settings and add this under Secrets:
-
-```toml
+~~~toml
 GROQ_API_KEY = "your-groq-api-key"
-```
+SUPADATA_API_KEY = "your-supadata-api-key"
+~~~
 
-6. Deploy the application.
+5. Deploy or reboot the app after changing dependencies or secrets.
 
-Do not upload your local `secrets.toml` file to GitHub.
+## Important behavior and limitations
 
-## Limitations
-
-- Videos must have accessible captions or transcripts from at least one configured provider.
-- FreeTranscriptAPI's anonymous backup is rate-limited by IP; on Streamlit Cloud, visitors may share the same outbound IP. If that limit is reached, retry later or use the manual transcript option.
-- Transcript quality affects answer quality.
-- Answers are based on retrieved transcript sections and may not cover every detail in the video.
-- The prompt instructs the model to say when a topic was not taught in the video, but language-model output is not a formal guarantee that every answer is perfectly grounded.
-- The FAISS vector store is held in memory and is rebuilt when a new video is processed or the application session restarts.
-- A working Groq API key is required.
+- Automatic retrieval requires captions accessible to at least one transcript provider.
+- Supadata is checked first for each uncached video. Successful transcript results are cached for 24 hours, so reopening the same video during that period reuses the cached provider result.
+- FreeTranscriptAPI's anonymous tier is rate-limited by IP. Visitors to a hosted app may share an outbound IP, so the backup is not unlimited.
+- If both providers are unavailable, paste the transcript manually or retry later.
+- The FAISS index and conversation are held in the Streamlit session; they are not a permanent database.
+- Transcript coverage and quality affect answer quality. VidBrain aims to say when the transcript does not support an answer, but AI output is not a formal guarantee of perfect grounding.
+- A working Groq API key is required to ask questions.
