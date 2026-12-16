@@ -30,7 +30,7 @@ Preprocessing is inside the Scikit-learn pipeline, so imputation, scaling and en
 ## Project structure
 
 ```text
-Heart Disease Prediction/
+Heart_Disease_Prediction/
 ├── data/heart.csv
 ├── models/                       # Created during training
 ├── app.py                        # Streamlit demonstration
@@ -50,7 +50,7 @@ python -m venv .venv
 
 Windows:
 ```bash
-.venv\Scripts\activate
+.venv\\Scripts\\activate
 ```
 
 Install:
@@ -80,8 +80,8 @@ No performance score is promised in advance; use the values printed by your own 
 1. Push the repository to GitHub.
 2. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
 3. Choose **Create app** and select repository `Viraj25789/Ai-Ml`, branch `main`.
-4. Set the app file path to `Machine-Learning/Heart Disease Prediction/app.py`.
-5. Deploy. If Streamlit asks for a dependency file, use the `requirements.txt` inside the Heart Disease Prediction folder.
+4. Set the app file path to `Machine-Learning/Heart_Disease_Prediction/app.py`.
+5. Deploy. The repository-root `requirements.txt` contains this app's dependencies; no Secrets are required.
 6. Wait for the first run to finish. The app trains and saves the model if the model file is missing.
 
 Before sharing the URL, confirm the app loads and displays its educational-use warning. Do not invite anyone to use its output for health decisions.
