@@ -1,4 +1,6 @@
 # Generated course media and transcript files
+/ML/Ai_Teaching_Assistant/videos/*
+!/ML/Ai_Teaching_Assistant/videos/note.txt
 /ML/Ai_Teaching_Assistant/audios/*
 !/ML/Ai_Teaching_Assistant/audios/note.txt
 
