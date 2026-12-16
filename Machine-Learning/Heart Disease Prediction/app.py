@@ -8,6 +8,8 @@ import joblib
 import pandas as pd
 import streamlit as st
 
+from train import ensure_model_exists
+
 ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "models" / "heart_disease_pipeline.joblib"
 
@@ -21,11 +23,8 @@ st.warning(
 
 @st.cache_resource
 def load_model():
-    if not MODEL_PATH.exists():
-        raise FileNotFoundError(
-            f"Model not found at {MODEL_PATH}. Run 'python train.py' first."
-        )
-    return joblib.load(MODEL_PATH)
+    model_path = ensure_model_exists(MODEL_PATH)
+    return joblib.load(model_path)
 
 with st.form("prediction_form"):
     st.subheader("Enter example data")
