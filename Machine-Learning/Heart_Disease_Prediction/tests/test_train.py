@@ -86,5 +86,22 @@ class HeartDiseaseDataTests(unittest.TestCase):
             self.assertEqual(result.read_bytes(), b"trained-model")
 
 
+    def test_trained_pipeline_can_predict_from_dataset_features(self):
+        from train import DATA_PATH, NUMERIC, CATEGORICAL, train
+
+        with tempfile.TemporaryDirectory() as temp:
+            model_path = Path(temp) / "heart_pipeline.joblib"
+            model = train(data_path=DATA_PATH, model_path=model_path)
+            sample = load_data(DATA_PATH)[NUMERIC + CATEGORICAL].iloc[[0]]
+
+            prediction = model.predict(sample)
+            probability = model.predict_proba(sample)
+
+            self.assertEqual(prediction.shape, (1,))
+            self.assertIn(int(prediction[0]), (0, 1))
+            self.assertEqual(probability.shape, (1, 2))
+            self.assertTrue(model_path.is_file())
+
+
 if __name__ == "__main__":
     unittest.main()
