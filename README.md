@@ -12,7 +12,7 @@ See the [Data Analytics project index](Data-Analytics/README.md).
 
 | Project | What it demonstrates | Technologies |
 |---|---|---|
-| [RetailIQ — version history and project overview](Data-Analytics/RetailIQ/) | Development journey across four versions: retail dashboard, SQL query retrieval, optional LLM SQL, interface design experiment and automated testing | Python, SQL, SQLite, Streamlit, Pandas, Scikit-learn |
+| [RetailIQ — version history and project overview](Data-Analytics/RetailIQ/) · [Live demo](https://3n8ydxzcetya44d2igw85x.streamlit.app/) | Development journey across four versions: retail dashboard, SQL query retrieval, optional LLM SQL, interface design experiment and automated testing | Python, SQL, SQLite, Streamlit, Pandas, Scikit-learn |
 | [Crypto Market Pipeline](Data-Analytics/Crypto%20Market%20Pipeline/version_2/) | REST API extraction, validation, historical snapshots and market analysis | Python, Pandas, Requests, SQLite |
 | [Book Price Intelligence](Data-Analytics/Book%20Price%20Intelligence/version_4/) | Web scraping, data cleaning, database storage and exploratory analysis | Python, BeautifulSoup, Pandas, SQLite |
 
@@ -25,7 +25,7 @@ See the [Machine Learning project index](Machine-Learning/README.md).
 | [Customer Churn Intelligence](Machine-Learning/Customer%20Churn%20Intelligence/) | Churn analysis and leakage-aware preprocessing/model pipeline | Python, Pandas, Scikit-learn |
 | [Customer Churn Prediction](Machine-Learning/Customer%20Churn%20Prediction/) | Classification model comparison and imbalanced-data evaluation | Python, Pandas, Scikit-learn |
 | [Car Price Prediction](Machine-Learning/Car%20Price%20Prediction/) | Regression pipeline with numeric and categorical preprocessing | Python, Pandas, Scikit-learn |
-| [Heart Disease Prediction](Machine-Learning/Heart_Disease_Prediction/) | Classification pipeline and educational Streamlit interface | Python, Scikit-learn, Streamlit |
+| [Heart Disease Prediction](Machine-Learning/Heart_Disease_Prediction/) · [Live demo](https://hpgamp6ntx2a3erhvh9gqc.streamlit.app/) | Classification pipeline and educational Streamlit interface | Python, Scikit-learn, Streamlit |
 
 ### AI & Generative AI
 
@@ -33,7 +33,7 @@ See the [AI Projects index](AI-Projects/README.md).
 
 | Project | What it demonstrates | Technologies |
 |---|---|---|
-| [VidBrain — YouTube Transcript Assistant](AI-Projects/VidBrain/) | Transcript-based question answering with RAG | Python, Streamlit, Hugging Face, Groq, FAISS |
+| [VidBrain — YouTube Transcript Assistant](AI-Projects/VidBrain/) · [Live demo](https://hhq5vnpgvfnttshni3fgrl.streamlit.app/) | Transcript-based question answering with RAG | Python, Streamlit, Hugging Face, Groq, FAISS |
 | [AI Teaching Assistant](AI-Projects/AI%20Teaching%20Assistant/) | Searches course transcripts and answers with video timestamps | Python, Whisper, Ollama, RAG |
 
 ### Recommendation Systems
