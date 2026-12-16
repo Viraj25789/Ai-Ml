@@ -1,5 +1,7 @@
 # RetailIQ — Retail Analytics Platform
 
+![RetailIQ CI](https://github.com/Viraj25789/Ai-Ml/actions/workflows/retailiq-ci.yml/badge.svg)
+
 RetailIQ is a Python-based retail analytics application built using a synthetic Indian electronics retail dataset.
 
 It helps explore business performance, ask questions about retail data using SQL, and identify customer groups using RFM analysis and KMeans clustering.
