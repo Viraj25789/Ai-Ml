@@ -1,5 +1,7 @@
 # Heart Disease Classification — Educational ML Project
 
+![Heart Disease tests](https://github.com/Viraj25789/Ai-Ml/actions/workflows/heart-disease-prediction.yml/badge.svg)
+
 A supervised machine-learning project using a public heart-disease dataset. It explores clinical-style tabular features and trains a reproducible classification baseline.
 
 > **Safety:** This is an educational portfolio project, not a medical device or clinically validated model. Its predictions must not be used for diagnosis, treatment, screening, or personal health decisions.
