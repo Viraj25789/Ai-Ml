@@ -142,6 +142,21 @@ class TranscriptTests(unittest.TestCase):
 
         self.assertIsNone(result)
 
+
+    @patch.object(transcript_module, "YouTubeTranscriptApi")
+    def test_request_blocked_has_actionable_message(self, mock_api_class):
+        from youtube_transcript_api._errors import RequestBlocked
+
+        mock_api_class.return_value.list.side_effect = RequestBlocked(
+            "YimMzb0mHkI"
+        )
+
+        with self.assertRaisesRegex(
+            RuntimeError,
+            "Paste transcript manually",
+        ):
+            transcript_module.get_youtube_transcript("YimMzb0mHkI")
+
     @patch.object(transcript_module, "YouTubeTranscriptApi")
     def test_youtube_connection_error(
         self, mock_api_class
