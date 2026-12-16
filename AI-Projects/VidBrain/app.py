@@ -5,7 +5,7 @@ import streamlit as st
 from rag_engine import build_vector_store, create_rag_chain
 from utils.chat_history import format_chat_history
 from utils.extract_vid_id import extract_video_id
-from utils.transcript import get_youtube_transcript
+from utils.transcript import fetch_youtube_transcript
 
 
 # --------------------------------------------------
@@ -127,7 +127,7 @@ else:
 
             try:
                 with st.spinner("Fetching transcript and building search index..."):
-                    transcript = get_youtube_transcript(video_id)
+                    transcript, transcript_provider = fetch_youtube_transcript(video_id)
 
                     if not transcript:
                         raise ValueError(
@@ -140,7 +140,7 @@ else:
                     st.session_state.vector_store = vector_store
                     st.session_state.current_video_id = video_id
 
-                st.success("Video processed successfully. You can now ask questions.")
+                st.success(f"Video processed successfully using {transcript_provider}. You can now ask questions.")
 
             except Exception as error:
                 st.session_state.vector_store = None
