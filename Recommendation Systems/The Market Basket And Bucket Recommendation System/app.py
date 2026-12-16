@@ -13,8 +13,10 @@ Route overview:
 import io
 import os
 import uuid
+import secrets
+import hmac
 import pandas as pd
-from flask import Flask, render_template, request, redirect, url_for, Response
+from flask import Flask, render_template, request, redirect, url_for, Response, session
 from werkzeug.utils import secure_filename
 
 from model.apriori_model           import AprioriModel
@@ -24,7 +26,8 @@ from model.collaborative_filtering import CollaborativeFiltering
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 
-UPLOAD_FOLDER = "data"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, "data")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10 MB upload limit
@@ -36,6 +39,22 @@ cf_model      = CollaborativeFiltering(DATA_PATH)
 
 
 # ── Utility functions ──────────────────────────────────────────────────────────
+
+def get_csrf_token() -> str:
+    """Return a session-bound token for forms that change application state."""
+    token = session.get("_csrf_token")
+    if not token:
+        token = secrets.token_urlsafe(32)
+        session["_csrf_token"] = token
+    return token
+
+
+def valid_csrf_token() -> bool:
+    """Validate the submitted token without leaking comparison timing."""
+    expected = session.get("_csrf_token")
+    submitted = request.form.get("csrf_token", "")
+    return bool(expected and submitted and hmac.compare_digest(expected, submitted))
+
 
 def get_item_frequency(path: str, top_n: int = 15) -> tuple:
     try:
@@ -223,6 +242,9 @@ def build_user_profile(user_id: str, cf) -> dict:
 def upload():
     global apriori_model, cf_model, DATA_PATH
 
+    if not valid_csrf_token():
+        return Response("Invalid or missing form security token.", status=400, mimetype="text/plain")
+
     file = request.files.get("csv_file")
     if not file or not file.filename:
         return Response("Please choose a CSV file.", status=400, mimetype="text/plain")
@@ -302,6 +324,9 @@ def upload():
 
 @app.route("/", methods=["GET", "POST"])
 def index():
+    if request.method == "POST" and not valid_csrf_token():
+        return Response("Invalid or missing form security token.", status=400, mimetype="text/plain")
+
     user_id = request.form.get("user_id", "Guest").strip() or "Guest"
     item    = request.form.get("item", "").strip()
 
@@ -343,6 +368,7 @@ def index():
         total_users           = stats["total_users"],
         avg_basket_size       = stats["avg_basket"],
         low_performers        = low_performers,
+        csrf_token            = get_csrf_token(),
         total_active_rules    = len(apriori_model.rules),
         total_tracked_items   = len(cf_model.all_items),
     )
