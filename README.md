@@ -40,6 +40,10 @@ See the [Recommendation Systems project index](Recommendation%20Systems/README.m
 
 [Market Basket and Product Recommendation System](Recommendation%20Systems/The%20Market%20Basket%20And%20Bucket%20Recommendation%20System/) — association-rule recommendations, Markov-based next-item prediction and collaborative filtering.
 
+## Deployment guide
+
+The repository contains independent apps and data projects. See the [deployment guide](DEPLOYMENT_GUIDE.md) for hosting options, entry-file paths, required secrets and deployment limitations. Add public demo links only after verifying the deployed app.
+
 ## Skills demonstrated
 
 - **Programming:** Python
