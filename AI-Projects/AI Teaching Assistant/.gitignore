@@ -1,0 +1,14 @@
+# Generated course media and transcript files
+/ML/Ai_Teaching_Assistant/audios/*
+!/ML/Ai_Teaching_Assistant/audios/note.txt
+
+/ML/Ai_Teaching_Assistant/jsons/*
+!/ML/Ai_Teaching_Assistant/jsons/note.txt
+
+/embeddings.joblib
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
