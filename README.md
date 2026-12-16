@@ -6,6 +6,8 @@ Practical projects demonstrating Python development, data analytics, machine lea
 
 ### Data Analytics & Data Engineering
 
+See the [Data Analytics project index](Data-Analytics/README.md).
+
 | Project | What it demonstrates | Technologies |
 |---|---|---|
 | [RetailIQ — version history and project overview](Data-Analytics/RetailIQ/) | Development journey across four versions: retail dashboard, SQL query retrieval, optional LLM SQL, interface design experiment and automated testing | Python, SQL, SQLite, Streamlit, Pandas, Scikit-learn |
@@ -13,6 +15,8 @@ Practical projects demonstrating Python development, data analytics, machine lea
 | [Book Price Intelligence](Data-Analytics/Book%20Price%20Intelligence/version_4/) | Web scraping, data cleaning, database storage and exploratory analysis | Python, BeautifulSoup, Pandas, SQLite |
 
 ### Machine Learning
+
+See the [Machine Learning project index](Machine-Learning/README.md).
 
 | Project | What it demonstrates | Technologies |
 |---|---|---|
@@ -23,12 +27,16 @@ Practical projects demonstrating Python development, data analytics, machine lea
 
 ### AI & Generative AI
 
+See the [AI Projects index](AI-Projects/README.md).
+
 | Project | What it demonstrates | Technologies |
 |---|---|---|
 | [VidBrain — YouTube Transcript Assistant](AI-Projects/VidBrain/) | Transcript-based question answering with RAG | Python, Streamlit, Hugging Face, Groq, FAISS |
 | [AI Teaching Assistant](AI-Projects/AI%20Teaching%20Assistant/) | Searches course transcripts and answers with video timestamps | Python, Whisper, Ollama, RAG |
 
 ### Recommendation Systems
+
+See the [Recommendation Systems project index](Recommendation%20Systems/README.md).
 
 [Market Basket and Product Recommendation System](Recommendation%20Systems/The%20Market%20Basket%20And%20Bucket%20Recommendation%20System/) — association-rule recommendations, Markov-based next-item prediction and collaborative filtering.
 
@@ -48,9 +56,11 @@ Practical projects demonstrating Python development, data analytics, machine lea
 ```text
 Ai-Ml/
 ├── AI-Projects/
+│   ├── README.md
 │   ├── AI Teaching Assistant/
 │   └── VidBrain/
 ├── Data-Analytics/
+│   ├── README.md
 │   ├── Book Price Intelligence/
 │   ├── Crypto Market Pipeline/
 │   └── RetailIQ/
@@ -61,11 +71,13 @@ Ai-Ml/
 │       ├── retailiq_3/
 │       └── retailiq_4/
 ├── Machine-Learning/
+│   ├── README.md
 │   ├── Car Price Prediction/
 │   ├── Customer Churn Intelligence/
 │   ├── Customer Churn Prediction/
 │   └── Heart Disease Prediction/
 └── Recommendation Systems/
+    ├── README.md
     └── The Market Basket And Bucket Recommendation System/
 ```
 
