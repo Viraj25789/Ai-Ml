@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from train import load_data
+from train import ensure_model_exists, load_data
 
 
 class HeartDiseaseDataTests(unittest.TestCase):
@@ -60,6 +60,30 @@ class HeartDiseaseDataTests(unittest.TestCase):
             frame.to_csv(path, index=False)
             result = load_data(path)
             self.assertTrue(pd.isna(result.loc[0, "RestingBP"]))
+
+    def test_existing_model_is_not_retrained(self):
+        with tempfile.TemporaryDirectory() as temp:
+            model_path = Path(temp) / "existing.joblib"
+            model_path.write_bytes(b"existing-model")
+            result = ensure_model_exists(model_path)
+            self.assertEqual(result, model_path)
+            self.assertEqual(model_path.read_bytes(), b"existing-model")
+
+    def test_missing_model_triggers_training(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as temp:
+            model_path = Path(temp) / "generated.joblib"
+
+            def fake_train(model_path):
+                Path(model_path).write_bytes(b"trained-model")
+
+            with patch("train.train", side_effect=fake_train) as mocked_train:
+                result = ensure_model_exists(model_path)
+
+            mocked_train.assert_called_once_with(model_path=model_path)
+            self.assertTrue(result.is_file())
+            self.assertEqual(result.read_bytes(), b"trained-model")
 
 
 if __name__ == "__main__":
