@@ -1,9 +1,9 @@
-
 import os
 
 import streamlit as st
 
 from rag_engine import build_vector_store, create_rag_chain
+from utils.chat_history import format_chat_history
 from utils.extract_vid_id import extract_video_id
 from utils.transcript import get_youtube_transcript
 
@@ -157,8 +157,17 @@ if st.session_state.vector_store is not None:
                             st.session_state.vector_store
                         )
 
+                        # Exclude the current question: it is already passed
+                        # separately as the chain's input.
+                        previous_messages = format_chat_history(
+                            st.session_state.chat_history[:-1]
+                        )
+
                         response = rag_chain.invoke(
-                            {"input": user_question}
+                            {
+                                "input": user_question,
+                                "chat_history": previous_messages,
+                            }
                         )
 
                         answer = response.get(
