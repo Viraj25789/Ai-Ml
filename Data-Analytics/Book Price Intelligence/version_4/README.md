@@ -138,7 +138,7 @@ Generates a report containing catalog statistics, inventory availability, price 
 ## Run Tests
 
 ```bash
-pytest test_pipeline.py -v
+pytest -v
 ```
 
 The test suite checks:
@@ -151,6 +151,7 @@ The test suite checks:
 - Database insertion.
 - Duplicate prevention.
 - Data preservation after invalid input.
+- Scraper HTML parsing, CSV export, failed-page handling and page-count validation.
 
 ## Database Design
 
