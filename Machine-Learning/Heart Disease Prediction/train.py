@@ -73,6 +73,19 @@ def build_pipeline():
     ])
 
 
+def ensure_model_exists(model_path=MODEL_PATH):
+    """Train the model on first use when the saved pipeline is missing."""
+    model_path = Path(model_path)
+    if not model_path.is_file():
+        print("Saved model not found. Training the model from the included dataset...")
+        train(model_path=model_path)
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model training did not create the expected file: {model_path}"
+        )
+    return model_path
+
+
 def train(data_path=DATA_PATH, model_path=MODEL_PATH):
     df = load_data(data_path)
     X, y = df[NUMERIC + CATEGORICAL], df[TARGET].astype(int)
