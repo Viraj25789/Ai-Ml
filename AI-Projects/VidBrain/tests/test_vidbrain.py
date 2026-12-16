@@ -61,6 +61,10 @@ class TranscriptTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             transcript_module.get_youtube_transcript("invalid")
 
+    def test_eleven_character_id_with_invalid_symbol_is_rejected(self):
+        with self.assertRaises(ValueError):
+            transcript_module.get_youtube_transcript("YimMzb0mHk!")
+
     @patch.object(transcript_module, "YouTubeTranscriptApi")
     @patch.object(transcript_module, "_select_best_transcript")
     def test_transcript_is_combined(
