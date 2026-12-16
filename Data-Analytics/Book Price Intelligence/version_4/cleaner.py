@@ -27,10 +27,11 @@ class DataCleaner:
         self,
         raw_data_path: str = "data/raw_books.csv",
         clean_data_path: str = "data/clean_books.csv",
+        db_path: str = "data/ecommerce_catalog.db",
     ):
         self.raw_data_path = raw_data_path
         self.clean_data_path = clean_data_path
-        self.db_manager = DatabaseManager()
+        self.db_manager = DatabaseManager(db_path=db_path)
 
     def load_raw_data(self) -> Optional[pd.DataFrame]:
         """Load raw CSV data if the source file exists."""
