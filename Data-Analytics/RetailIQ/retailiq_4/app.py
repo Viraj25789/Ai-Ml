@@ -244,8 +244,8 @@ with tab2:
         key="riq_input",
     )
 
-    if user_q:
-        matches = find_best_match(user_q, top_k=3)
+    if user_q.strip():
+        matches = find_best_match(user_q.strip(), top_k=3)
         best_match, best_score = matches[0]
         CONFIDENT_THRESHOLD = 0.35
 
