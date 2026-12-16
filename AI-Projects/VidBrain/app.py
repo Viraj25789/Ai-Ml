@@ -8,6 +8,12 @@ from utils.extract_vid_id import extract_video_id
 from utils.transcript import fetch_youtube_transcript
 
 
+@st.cache_data(ttl=86400, show_spinner=False)
+def get_cached_transcript(video_id):
+    """Reuse successful transcripts for 24 hours to conserve provider quotas."""
+    return fetch_youtube_transcript(video_id)
+
+
 # --------------------------------------------------
 # Page configuration
 # --------------------------------------------------
@@ -127,7 +133,7 @@ else:
 
             try:
                 with st.spinner("Fetching transcript and building search index..."):
-                    transcript, transcript_provider = fetch_youtube_transcript(video_id)
+                    transcript, transcript_provider = get_cached_transcript(video_id)
 
                     if not transcript:
                         raise ValueError(
