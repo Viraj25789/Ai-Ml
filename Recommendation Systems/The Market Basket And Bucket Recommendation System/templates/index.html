@@ -256,6 +256,7 @@
       <div class="search-form">
         <label>Product Association Search</label>
         <form method="POST" class="input-row">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <input  type="text" name="item" class="input"
                   placeholder="Type a product name (e.g. Milk)"
                   value="{{ item or '' }}" />
