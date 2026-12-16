@@ -9,6 +9,11 @@ import joblib
 import pandas as pd
 import requests
 
+ROOT = Path(__file__).resolve().parent
+DATA_ROOT = ROOT / "ML" / "Ai_Teaching_Assistant"
+DEFAULT_JSON_DIR = DATA_ROOT / "jsons"
+DEFAULT_OUTPUT_PATH = ROOT / "embeddings.joblib"
+
 OLLAMA_URL = "http://localhost:11434"
 EMBED_MODEL = "bge-m3"
 BATCH_SIZE = 64
@@ -43,7 +48,7 @@ def create_embedding(text_list):
     return embeddings
 
 
-def build_index(json_dir="jsons", output_path="embeddings.joblib", batch_size=BATCH_SIZE):
+def build_index(json_dir=DEFAULT_JSON_DIR, output_path=DEFAULT_OUTPUT_PATH, batch_size=BATCH_SIZE):
     """Read transcript JSON files, embed chunks in batches and save atomically."""
     json_dir = Path(json_dir)
     output_path = Path(output_path)
