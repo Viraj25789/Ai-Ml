@@ -1,7 +1,6 @@
+# Dependencies used by app.py and train.py
+streamlit
 pandas
 numpy
-matplotlib
-seaborn
 scikit-learn
-streamlit
 joblib
