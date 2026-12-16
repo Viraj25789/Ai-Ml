@@ -38,9 +38,11 @@ pip install -r requirements.txt
 
 ```text
 AI Teaching Assistant/
-├── videos/                 # Input course videos
-├── audios/                 # Generated MP3 files
-├── jsons/                  # Generated timestamped transcripts
+├── ML/Ai_Teaching_Assistant/
+│   ├── videos/             # Input course videos
+│   ├── audios/             # Generated MP3 files
+│   └── jsons/              # Generated timestamped transcripts
+├── embeddings.joblib       # Generated searchable index
 ├── video_to_mp3.py         # Video-to-audio step
 ├── mp3_to_json.py          # Audio transcription step
 ├── preprocess_json.py      # Transcript embedding/index step
@@ -51,7 +53,7 @@ AI Teaching Assistant/
 └── README.md
 ```
 
-Generated audio, transcript JSON and embedding-index files are local pipeline outputs. Build the index before asking questions; do not assume a prebuilt index is included in a fresh clone.
+Place input videos in `ML/Ai_Teaching_Assistant/videos/`. Generated MP3 files and transcript JSON files are stored in the matching `audios/` and `jsons/` folders under `ML/Ai_Teaching_Assistant/`. The searchable `embeddings.joblib` file is generated in the project root. These are local pipeline outputs; build the index before asking questions and do not assume a prebuilt index is included in a fresh clone.
 
 ## Run the pipeline
 
