@@ -27,7 +27,7 @@ def get_youtube_transcript(video_id: str) -> str | None:
         RuntimeError: If YouTube cannot be reached or the transcript
                       cannot be fetched.
     """
-    if not isinstance(video_id, str) or len(video_id) != 11:
+    if not isinstance(video_id, str) or not VIDEO_ID_PATTERN.fullmatch(video_id):
         raise ValueError("Invalid YouTube video ID.")
 
     try:
