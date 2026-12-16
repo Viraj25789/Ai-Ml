@@ -193,6 +193,44 @@ def test_analyzer_returns_none_when_database_is_empty(pipeline):
 
 
 
+
+def test_process_data_rejects_infinite_required_market_values(pipeline):
+    records = [
+        {
+            "name": "Invalid Coin",
+            "symbol": "bad",
+            "current_price": float("inf"),
+            "market_cap": 100,
+            "price_change_percentage_24h": 1,
+        },
+        {
+            "name": "Valid Coin",
+            "symbol": "good",
+            "current_price": 10,
+            "market_cap": 100,
+            "price_change_percentage_24h": 1,
+        },
+    ]
+
+    result = pipeline.process_data(records)
+
+    assert result is not None
+    assert result["name"].tolist() == ["Valid Coin"]
+
+
+def test_database_rejects_write_query_without_changing_saved_snapshot(
+    pipeline, sample_records
+):
+    assert pipeline.process_and_store(sample_records) is True
+
+    rejected = pipeline.db.execute_query("DELETE FROM market_data")
+    saved = pipeline.db.execute_query("SELECT * FROM market_data")
+
+    assert rejected is None
+    assert saved is not None
+    assert len(saved) == len(sample_records)
+
+
 def test_analyzer_uses_only_the_latest_snapshot(pipeline, sample_records):
     first_batch = sample_records
     second_batch = [
