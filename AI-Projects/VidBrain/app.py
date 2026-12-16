@@ -8,12 +8,6 @@ from utils.extract_vid_id import extract_video_id
 from utils.transcript import fetch_youtube_transcript
 
 
-@st.cache_data(ttl=86400, show_spinner=False)
-def get_cached_transcript(video_id):
-    """Reuse successful transcripts for 24 hours to conserve provider quotas."""
-    return fetch_youtube_transcript(video_id)
-
-
 # --------------------------------------------------
 # Page configuration
 # --------------------------------------------------
@@ -26,6 +20,11 @@ st.set_page_config(
     layout="centered",
 )
 
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def get_cached_transcript(video_id):
+    """Reuse successful transcripts for 24 hours to conserve provider quotas."""
+    return fetch_youtube_transcript(video_id)
 st.title("🧠 VidBrain")
 st.caption("Turn YouTube tutorials into searchable learning assistants.")
 
