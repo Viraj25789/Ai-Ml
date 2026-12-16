@@ -126,6 +126,19 @@ Open the local address shown in your terminal, usually:
 
 `http://localhost:8501`
 
+
+## Run automated tests
+
+From the VidBrain directory:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs this test suite from the repository-level workflow at [the VidBrain workflow](../../.github/workflows/vidbrain-tests.yml).
+
+The tests cover supported YouTube URL formats, invalid URLs, transcript extraction, empty transcripts and transcript-fetch failures. They mock external transcript calls, so tests do not need a live YouTube request or Groq API key.
+
 ## Streamlit Cloud Deployment
 
 1. Push the project to GitHub.
@@ -150,5 +163,6 @@ Do not upload your local `secrets.toml` file to GitHub.
 - Videos must have accessible captions or transcripts.
 - Transcript quality affects answer quality.
 - Answers are based on retrieved transcript sections and may not cover every detail in the video.
+- The prompt instructs the model to say when a topic was not taught in the video, but language-model output is not a formal guarantee that every answer is perfectly grounded.
 - The FAISS vector store is held in memory and is rebuilt when a new video is processed or the application session restarts.
 - A working Groq API key is required.
