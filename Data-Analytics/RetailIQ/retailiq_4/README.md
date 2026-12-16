@@ -69,7 +69,12 @@ retailiq_4/
 ├── llm_sql.py
 ├── theme.py
 ├── requirements.txt
+├── render.yaml
+├── runtime.txt
 ├── README.md
+│
+├── tests/
+│   └── test_retailiq.py
 │
 └── queries/
     ├── level1_basic.sql
