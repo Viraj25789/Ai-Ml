@@ -2,8 +2,6 @@
 from pathlib import Path
 import json
 
-import whisper
-
 ROOT = Path(__file__).resolve().parent
 DATA_ROOT = ROOT / "ML" / "Ai_Teaching_Assistant"
 AUDIO_DIR = DATA_ROOT / "audios"
@@ -25,6 +23,8 @@ def transcribe_audio_files(audio_dir=AUDIO_DIR, json_dir=JSON_DIR, model_name="l
     if not audio_files:
         print("No MP3 files found. Add audio files before transcription.")
         return []
+
+    import whisper
 
     model = whisper.load_model(model_name)
     outputs = []
