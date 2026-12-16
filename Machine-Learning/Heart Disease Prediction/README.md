@@ -56,17 +56,12 @@ Install:
 pip install -r requirements.txt
 ```
 
-Train and save the model:
-```bash
-python train.py
-```
-
 Launch the demo:
 ```bash
 streamlit run app.py
 ```
 
-The training script creates `models/heart_disease_pipeline.joblib`. Train before launching the app.
+On the first prediction, the app checks for `models/heart_disease_pipeline.joblib`. If it is missing (including on a fresh deployment), it trains the pipeline from the included `data/heart.csv` dataset and saves it automatically. You can also train it manually with `python train.py`.
 
 ## Evaluation
 
