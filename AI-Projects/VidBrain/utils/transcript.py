@@ -7,6 +7,7 @@ from youtube_transcript_api import (
     TranscriptsDisabled,
     NoTranscriptFound,
 )
+from youtube_transcript_api._errors import RequestBlocked
 
 logger = logging.getLogger(__name__)
 
@@ -35,6 +36,13 @@ def get_youtube_transcript(video_id: str) -> str | None:
     try:
         api = YouTubeTranscriptApi()
         transcript_list = api.list(video_id)
+
+    except RequestBlocked as error:
+        logger.warning("YouTube blocked transcript requests for video %s", video_id)
+        raise RuntimeError(
+            "YouTube is blocking caption requests from the Streamlit Cloud server. "
+            "Use 'Paste transcript manually' to continue, or try again later."
+        ) from error
 
     except TranscriptsDisabled:
         logger.warning("Captions are disabled for video %s", video_id)
