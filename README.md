@@ -8,7 +8,7 @@ Practical projects demonstrating Python development, data analytics, machine lea
 
 | Project | What it demonstrates | Technologies |
 |---|---|---|
-| [RetailIQ](Data-Analytics/RetailIQ/retailiq_4/) | Retail database analysis, 60 SQL business questions, guarded natural-language SQL and dashboard | Python, SQL, SQLite, Streamlit |
+| [RetailIQ — version history and project overview](Data-Analytics/RetailIQ/) | Development journey across four versions: retail dashboard, SQL query retrieval, optional LLM SQL, interface design experiment and automated testing | Python, SQL, SQLite, Streamlit, Pandas, Scikit-learn |
 | [Crypto Market Pipeline](Data-Analytics/Crypto%20Market%20Pipeline/version_2/) | REST API extraction, validation, historical snapshots and market analysis | Python, Pandas, Requests, SQLite |
 | [Book Price Intelligence](Data-Analytics/Book%20Price%20Intelligence/version_4/) | Web scraping, data cleaning, database storage and exploratory analysis | Python, BeautifulSoup, Pandas, SQLite |
 
@@ -25,7 +25,7 @@ Practical projects demonstrating Python development, data analytics, machine lea
 
 | Project | What it demonstrates | Technologies |
 |---|---|---|
-| [VidBrain – YouTube Transcript Assistant](AI-Projects/VidBrain/) | Transcript-based question answering with RAG | Python, Streamlit, Hugging Face, Groq, FAISS |
+| [VidBrain — YouTube Transcript Assistant](AI-Projects/VidBrain/) | Transcript-based question answering with RAG | Python, Streamlit, Hugging Face, Groq, FAISS |
 | [AI Teaching Assistant](AI-Projects/AI%20Teaching%20Assistant/) | Searches course transcripts and answers with video timestamps | Python, Whisper, Ollama, RAG |
 
 ### Recommendation Systems
@@ -54,6 +54,12 @@ Ai-Ml/
 │   ├── Book Price Intelligence/
 │   ├── Crypto Market Pipeline/
 │   └── RetailIQ/
+│       ├── README.md
+│       ├── VERSION_HISTORY.md
+│       ├── retailiq_1/
+│       ├── retailiq_2/
+│       ├── retailiq_3/
+│       └── retailiq_4/
 ├── Machine-Learning/
 │   ├── Car Price Prediction/
 │   ├── Customer Churn Intelligence/
@@ -73,7 +79,7 @@ Example virtual environment:
 python -m venv .venv
 
 # Windows
-.venv\Scripts\activate
+.venv\\Scripts\\activate
 
 # macOS / Linux
 source .venv/bin/activate
@@ -83,7 +89,7 @@ Install dependencies from the selected project's `requirements.txt`, then run it
 
 ## Notes
 
-- Numbered versions show project development over time; featured links point to the latest documented version.
+- Numbered versions show project development over time; project overview pages explain the differences and link to the latest documented version.
 - Dataset and generated model/index requirements vary by project.
 - Machine-learning and health-related applications are educational demonstrations, not professional or medical advice.
 - API availability, model downloads and hardware requirements vary by project.
