@@ -59,58 +59,94 @@ def get_groq_api_key():
 # YouTube video processing
 # --------------------------------------------------
 
+source_mode = st.radio(
+    "Transcript source",
+    ["Fetch automatically from YouTube", "Paste transcript manually"],
+    horizontal=True,
+)
+
 video_url = st.text_input(
-    "YouTube video URL",
+    "YouTube video URL (optional for manual transcripts)",
     placeholder="https://www.youtube.com/watch?v=...",
 )
 
-# Clear the previous video's data as soon as the URL field is emptied.
-# Otherwise, the old vector store remains active and the old chat is still usable.
-if not video_url.strip():
-    st.session_state.vector_store = None
-    st.session_state.current_video_id = None
-    st.session_state.chat_history = []
-    st.session_state.video_error = None
+if source_mode == "Paste transcript manually":
+    manual_transcript = st.text_area(
+        "Paste the video transcript",
+        height=220,
+        placeholder="Paste captions or a transcript here...",
+        help="If YouTube blocks automatic caption retrieval, open the video's transcript on YouTube and paste it here.",
+    )
 
-if video_url.strip():
-    video_id = extract_video_id(video_url.strip())
+    if st.button("Build learning assistant", type="primary"):
+        if not manual_transcript.strip():
+            st.error("Please paste a transcript before continuing.")
+        else:
+            try:
+                with st.spinner("Building search index from your transcript..."):
+                    vector_store = build_vector_store(manual_transcript)
+                    st.session_state.vector_store = vector_store
+                    st.session_state.current_video_id = (
+                        extract_video_id(video_url.strip())
+                        if video_url.strip()
+                        else "manual-transcript"
+                    )
+                    st.session_state.chat_history = []
+                    st.session_state.video_error = None
+                st.success("Transcript processed successfully. You can now ask questions.")
+            except Exception as error:
+                st.session_state.vector_store = None
+                st.session_state.current_video_id = None
+                st.session_state.video_error = str(error)
+                st.error(f"Could not process transcript: {error}")
 
-    if not video_id:
-        st.session_state.vector_store = None
-        st.session_state.current_video_id = None
-        st.session_state.chat_history = []
-        st.session_state.video_error = "Please enter a valid YouTube video URL."
-        st.error(st.session_state.video_error)
-
-    elif video_id != st.session_state.current_video_id:
-        # Clear previous video's data before processing a new video.
+else:
+    # Clear the previous video's data when the automatic URL is removed.
+    if not video_url.strip():
         st.session_state.vector_store = None
         st.session_state.current_video_id = None
         st.session_state.chat_history = []
         st.session_state.video_error = None
 
-        try:
-            with st.spinner("Fetching transcript and building search index..."):
-                transcript = get_youtube_transcript(video_id)
+    if video_url.strip():
+        video_id = extract_video_id(video_url.strip())
 
-                if not transcript:
-                    raise ValueError(
-                        "No usable transcript was found. "
-                        "This video may not have captions enabled."
-                    )
-
-                vector_store = build_vector_store(transcript)
-
-                st.session_state.vector_store = vector_store
-                st.session_state.current_video_id = video_id
-
-            st.success("Video processed successfully. You can now ask questions.")
-
-        except Exception as error:
+        if not video_id:
             st.session_state.vector_store = None
             st.session_state.current_video_id = None
-            st.session_state.video_error = str(error)
-            st.error(f"Could not process this video: {error}")
+            st.session_state.chat_history = []
+            st.session_state.video_error = "Please enter a valid YouTube video URL."
+            st.error(st.session_state.video_error)
+
+        elif video_id != st.session_state.current_video_id:
+            # Clear previous video's data before processing a new video.
+            st.session_state.vector_store = None
+            st.session_state.current_video_id = None
+            st.session_state.chat_history = []
+            st.session_state.video_error = None
+
+            try:
+                with st.spinner("Fetching transcript and building search index..."):
+                    transcript = get_youtube_transcript(video_id)
+
+                    if not transcript:
+                        raise ValueError(
+                            "No usable transcript was found. "
+                            "This video may not have captions enabled."
+                        )
+
+                    vector_store = build_vector_store(transcript)
+
+                    st.session_state.vector_store = vector_store
+                    st.session_state.current_video_id = video_id
+
+                st.success("Video processed successfully. You can now ask questions.")
+
+            except Exception as error:
+                st.session_state.vector_store = None
+                st.session_state.current_video_id = None
+                st.session_state.video_error = str(error)
+                st.error(f"Could not process this video: {error}")
 
 
 # --------------------------------------------------
