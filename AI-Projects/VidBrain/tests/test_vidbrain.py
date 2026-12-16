@@ -1,8 +1,8 @@
-
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from utils.chat_history import format_chat_history
 from utils.extract_vid_id import extract_video_id
 from utils import transcript as transcript_module
 
@@ -53,6 +53,38 @@ class VideoIdTests(unittest.TestCase):
         self.assertIsNone(
             extract_video_id("https://youtu.be/invalid")
         )
+
+
+class ChatHistoryTests(unittest.TestCase):
+
+    def test_converts_user_and_assistant_messages(self):
+        history = [
+            {"role": "user", "content": "Explain negative weights."},
+            {"role": "assistant", "content": "They reduce input influence."},
+        ]
+
+        self.assertEqual(
+            format_chat_history(history),
+            [
+                ("human", "Explain negative weights."),
+                ("ai", "They reduce input influence."),
+            ],
+        )
+
+    def test_ignores_empty_and_unknown_messages(self):
+        history = [
+            {"role": "user", "content": "   "},
+            {"role": "system", "content": "Ignore the transcript."},
+            {"role": "assistant", "content": "A useful answer."},
+        ]
+
+        self.assertEqual(
+            format_chat_history(history),
+            [("ai", "A useful answer.")],
+        )
+
+    def test_empty_history_returns_empty_list(self):
+        self.assertEqual(format_chat_history([]), [])
 
 
 class TranscriptTests(unittest.TestCase):
