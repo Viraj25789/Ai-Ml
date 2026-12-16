@@ -1,0 +1,35 @@
+# Deployment guide for the Ai-Ml repository
+
+This repository contains independent projects, not one combined web application. Deploy each app from its own folder and use its own dependency file.
+
+## Live-demo options
+
+| Project | Suggested hosting | Entry file | Deployment notes |
+|---|---|---|---|
+| RetailIQ v4 | [Streamlit Community Cloud](https://share.streamlit.io/) | `Data-Analytics/RetailIQ/retailiq_4/app.py` | Generates its synthetic SQLite database when missing. Groq is optional; add `GROQ_API_KEY` as a secret only if enabling the optional LLM fallback. |
+| VidBrain | [Streamlit Community Cloud](https://share.streamlit.io/) | `AI-Projects/VidBrain/app.py` | Requires `GROQ_API_KEY` in Streamlit Secrets. Videos must have accessible transcripts. |
+| Heart Disease Prediction | [Streamlit Community Cloud](https://share.streamlit.io/) | `Machine-Learning/Heart Disease Prediction/app.py` | Trains the model from the included dataset when the model file is missing. Educational demonstration only, not for medical decisions. |
+| Crypto Market Pipeline | Run locally / scheduled job | Project README entry point | A data pipeline rather than a visitor-facing web app. A scheduled host can be added if recurring data collection is needed. |
+| Book Price Intelligence | Run locally | Version 4 README entry point | Scraping workflow; check target-site rules and availability before scheduling. |
+| Other ML/data experiments | Run locally | Each project README | Some are notebooks, scripts or experiments rather than hosted web applications. |
+
+## Streamlit Community Cloud setup
+
+For each Streamlit app:
+
+1. Push the repository to GitHub.
+2. Open Streamlit Community Cloud and sign in with GitHub.
+3. Create a new app and select `Viraj25789/Ai-Ml` and branch `main`.
+4. Enter the exact entry-file path from the table above.
+5. Deploy the app.
+6. If dependency setup asks for a file, choose the `requirements.txt` located in that project's folder.
+7. Add required API keys under the app's Secrets settings. Never commit `.streamlit/secrets.toml` or real API keys.
+8. Open the deployed app and test the main user flow before sharing its URL.
+
+## Local development
+
+For local setup, open the individual project README. Each project has its own dependencies and may need its own data-generation or model-training step. Do not install one combined requirements file for the entire repository.
+
+## Live-demo policy
+
+A deployment configuration or a successful build is not proof that the public application works. Add a public demo link to a project README only after opening the URL and checking the main features. Never publish credentials, private data or user information.
