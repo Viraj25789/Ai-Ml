@@ -1,0 +1,6 @@
+# Dependencies for the Heart Disease Prediction Streamlit deployment
+streamlit
+pandas
+numpy
+scikit-learn
+joblib
