@@ -48,6 +48,7 @@ AI Teaching Assistant/
 ├── preprocess_json.py      # Transcript embedding/index step
 ├── process_incoming.py     # Question answering
 ├── tests/
+│   ├── test_preprocess_json.py
 │   └── test_process_incoming.py
 ├── requirements.txt
 └── README.md
@@ -61,7 +62,7 @@ Run each command from this project directory.
 
 ### 1. Add course videos
 
-Put supported video files into `videos/`.
+Put supported video files into `ML/Ai_Teaching_Assistant/videos/`.
 
 ### 2. Extract audio
 
