@@ -9,7 +9,7 @@ VidBrain is a Retrieval-Augmented Generation (RAG) application that lets users a
 
 ## Features
 
-- Extracts transcripts from YouTube videos.
+- Fetches existing YouTube captions through Supadata first, then automatically switches to FreeTranscriptAPI when Supadata is quota-limited or temporarily unavailable.
 - Splits transcripts into smaller searchable chunks.
 - Uses Hugging Face embeddings and FAISS for semantic search.
 - Uses Groq LLM to answer questions from retrieved transcript content.
@@ -53,7 +53,8 @@ Generate Answer
 | Embeddings | Hugging Face |
 | Vector Database | FAISS |
 | LLM Provider | Groq |
-| Transcript Extraction | YouTube Transcript API |
+| Primary Transcript Provider | Supadata (native captions) |
+| Backup Transcript Provider | FreeTranscriptAPI (automatic failover) |
 
 **Embedding Model:** `paraphrase-multilingual-MiniLM-L12-v2`
 
@@ -99,7 +100,7 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Configure the Groq API key
+### 4. Configure API keys
 
 Get an API key from [Groq Console](https://console.groq.com/).
 
@@ -114,6 +115,7 @@ Add this line to the file:
 
 ```toml
 GROQ_API_KEY = "your-groq-api-key"
+SUPADATA_API_KEY = "your-supadata-api-key"
 ```
 
 Save the file.
@@ -164,7 +166,8 @@ Do not upload your local `secrets.toml` file to GitHub.
 
 ## Limitations
 
-- Videos must have accessible captions or transcripts.
+- Videos must have accessible captions or transcripts from at least one configured provider.
+- FreeTranscriptAPI's anonymous backup is rate-limited by IP; on Streamlit Cloud, visitors may share the same outbound IP. If that limit is reached, retry later or use the manual transcript option.
 - Transcript quality affects answer quality.
 - Answers are based on retrieved transcript sections and may not cover every detail in the video.
 - The prompt instructs the model to say when a topic was not taught in the video, but language-model output is not a formal guarantee that every answer is perfectly grounded.
