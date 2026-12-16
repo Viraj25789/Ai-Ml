@@ -1,5 +1,7 @@
 # Python, Data Analytics & AI/ML Portfolio
 
+![RetailIQ CI](https://github.com/Viraj25789/Ai-Ml/actions/workflows/retailiq-ci.yml/badge.svg) ![VidBrain tests](https://github.com/Viraj25789/Ai-Ml/actions/workflows/vidbrain-tests.yml/badge.svg) ![Heart Disease tests](https://github.com/Viraj25789/Ai-Ml/actions/workflows/heart-disease-prediction.yml/badge.svg)
+
 Practical projects demonstrating Python development, data analytics, machine learning, data pipelines, recommendation systems and retrieval-augmented generation (RAG).
 
 ## Featured projects
