@@ -25,7 +25,7 @@ See the [Machine Learning project index](Machine-Learning/README.md).
 | [Customer Churn Intelligence](Machine-Learning/Customer%20Churn%20Intelligence/) | Churn analysis and leakage-aware preprocessing/model pipeline | Python, Pandas, Scikit-learn |
 | [Customer Churn Prediction](Machine-Learning/Customer%20Churn%20Prediction/) | Classification model comparison and imbalanced-data evaluation | Python, Pandas, Scikit-learn |
 | [Car Price Prediction](Machine-Learning/Car%20Price%20Prediction/) | Regression pipeline with numeric and categorical preprocessing | Python, Pandas, Scikit-learn |
-| [Heart Disease Prediction](Machine-Learning/Heart%20Disease%20Prediction/) | Classification pipeline and educational Streamlit interface | Python, Scikit-learn, Streamlit |
+| [Heart Disease Prediction](Machine-Learning/Heart_Disease_Prediction/) | Classification pipeline and educational Streamlit interface | Python, Scikit-learn, Streamlit |
 
 ### AI & Generative AI
 
@@ -81,7 +81,7 @@ Ai-Ml/
 │   ├── Car Price Prediction/
 │   ├── Customer Churn Intelligence/
 │   ├── Customer Churn Prediction/
-│   └── Heart Disease Prediction/
+│   └── Heart_Disease_Prediction/
 └── Recommendation Systems/
     ├── README.md
     └── The Market Basket And Bucket Recommendation System/
@@ -89,7 +89,7 @@ Ai-Ml/
 
 ## Getting started
 
-Each project has its own README and requirements file. Open the project folder and follow its setup instructions. There is no single root-level requirements file.
+Each project has its own README and requirements file. The root `requirements.txt` is provided for the Heart Disease Prediction Streamlit deployment; other projects should use their own dependency files.
 
 Example virtual environment:
 
