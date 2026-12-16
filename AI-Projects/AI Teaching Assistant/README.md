@@ -48,6 +48,7 @@ AI Teaching Assistant/
 ├── preprocess_json.py      # Transcript embedding/index step
 ├── process_incoming.py     # Question answering
 ├── tests/
+│   ├── test_media_pipeline.py
 │   ├── test_preprocess_json.py
 │   └── test_process_incoming.py
 ├── requirements.txt
@@ -110,7 +111,7 @@ Run the retrieval tests:
 python -m unittest discover -s tests -v
 ```
 
-The tests cover similarity ranking, grounded prompt construction and missing-index handling. They do not require Ollama to be running.
+The tests cover media and index paths, batched embedding-index creation, similarity ranking, grounded prompt construction and missing-index handling. They do not require Ollama or Whisper to be running.
 
 ## Important implementation notes
 
