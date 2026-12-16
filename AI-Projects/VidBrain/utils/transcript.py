@@ -1,5 +1,6 @@
 
 import logging
+import re
 
 from youtube_transcript_api import (
     YouTubeTranscriptApi,
@@ -10,6 +11,7 @@ from youtube_transcript_api import (
 logger = logging.getLogger(__name__)
 
 PREFERRED_LANGUAGES = ["en", "en-US", "en-GB"]
+VIDEO_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{11}$")
 
 
 def get_youtube_transcript(video_id: str) -> str | None:
