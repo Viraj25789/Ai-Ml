@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from train import build_pipeline, evaluate, load_data
+from train import DATA_PATH, build_pipeline, evaluate, load_data, train
 
 
 class CarPricePipelineTests(unittest.TestCase):
@@ -77,6 +77,28 @@ class CarPricePipelineTests(unittest.TestCase):
             result = load_data(path)
             self.assertEqual(len(result), 1)
             self.assertTrue(pd.isna(result.iloc[0]["mileage"]))
+
+
+    def test_training_saves_a_pipeline_that_predicts(self):
+        with tempfile.TemporaryDirectory() as temp:
+            model_path = Path(temp) / "ford_price_model.joblib"
+            model, metrics = train(data_path=DATA_PATH, model_path=model_path)
+
+            sample = load_data(DATA_PATH).iloc[[0]]
+            features = sample[
+                [
+                    "year", "mileage", "tax", "mpg", "engineSize",
+                    "model", "transmission", "fuelType",
+                ]
+            ]
+            prediction = model.predict(features)
+
+            self.assertTrue(model_path.is_file())
+            self.assertEqual(prediction.shape, (1,))
+            self.assertTrue(pd.notna(prediction[0]))
+            self.assertIn("mae", metrics)
+            self.assertIn("rmse", metrics)
+            self.assertIn("r2", metrics)
 
 
 if __name__ == "__main__":
