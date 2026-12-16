@@ -16,3 +16,6 @@ langchain-text-splitters==1.1.2
 # Vector database and embeddings
 faiss-cpu==1.15.0
 sentence-transformers==5.7.0
+
+# HTTP client for transcript providers
+requests==2.32.5
