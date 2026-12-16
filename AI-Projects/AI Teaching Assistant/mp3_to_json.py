@@ -22,6 +22,10 @@ def transcribe_audio_files(audio_dir=AUDIO_DIR, json_dir=JSON_DIR, model_name="l
         path for path in audio_dir.iterdir()
         if path.is_file() and path.suffix.lower() == ".mp3"
     )
+    if not audio_files:
+        print("No MP3 files found. Add audio files before transcription.")
+        return []
+
     model = whisper.load_model(model_name)
     outputs = []
 
