@@ -24,6 +24,7 @@
     <div class="topbar-actions">
       <span class="db-badge" title="{{ active_db_name }}">{{ active_db_name }}</span>
       <form action="/upload" method="POST" enctype="multipart/form-data" id="uploadForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <label for="csv_file" class="btn btn-upload" style="cursor:pointer;">
           📂 <span>Change Dataset</span>
         </label>
@@ -61,6 +62,7 @@
       <div class="search-form">
         <label>Customer Profile Lookup</label>
         <form method="POST" class="input-row">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <input  type="text" name="user_id" class="input"
                   placeholder="Enter User ID (e.g. 101)"
                   value="{{ user_id }}" />
