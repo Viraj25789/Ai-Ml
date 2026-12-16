@@ -206,6 +206,19 @@ The automated test suite checks:
 GitHub Actions automatically runs the test suite on pushes and pull requests.
 
 
+## Deploy a live demo with Streamlit Community Cloud
+
+RetailIQ can be deployed as a Streamlit app. The database is generated from the included synthetic data when it is missing.
+
+1. Push your latest changes to GitHub.
+2. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
+3. Choose **Create app** and select repository `Viraj25789/Ai-Ml`, branch `main`.
+4. Set the app file path to `Data-Analytics/RetailIQ/retailiq_4/app.py`.
+5. Deploy the app. If Streamlit asks for a dependency file, use `Data-Analytics/RetailIQ/retailiq_4/requirements.txt`.
+6. Add `GROQ_API_KEY` under **App settings → Secrets** only if you want the optional AI-generated SQL fallback.
+
+Do not commit API keys or local secrets. The dashboard and saved-query retrieval work without the optional Groq key. After deployment, test the dashboard, saved SQL questions and SQL playground before sharing the public URL.
+
 ## Important Notes
 
 - The database is generated locally when it does not exist.
