@@ -1,6 +1,8 @@
 
 # VidBrain — YouTube Video AI Assistant
 
+![VidBrain tests](https://github.com/Viraj25789/Ai-Ml/actions/workflows/vidbrain-tests.yml/badge.svg)
+
 VidBrain is a Retrieval-Augmented Generation (RAG) application that lets users ask questions about YouTube videos. It extracts the video transcript, converts it into searchable chunks, and uses AI to generate answers based on the video content.
 
 ## Features
