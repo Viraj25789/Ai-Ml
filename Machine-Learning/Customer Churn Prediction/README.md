@@ -29,27 +29,17 @@ Example input features:
 5. Train Logistic Regression, Decision Tree, and Random Forest models.
 6. Compare accuracy, precision, recall, and F1 score on the untouched holdout set.
 7. Evaluate the trained models separately on the supplied test CSV to examine generalization.
-8. Save the best holdout-F1 pipeline, including preprocessing, to `models/best_churn_model.pkl`.
+8. Save the best holdout-F1 pipeline, including preprocessing, to `models/best_churn_model.pkl` when running the notebook.
 
 Class weights are used to address class imbalance without changing the holdout test distribution.
 
-## Repository structure
+## Interactive demo
 
-```text
-Customer Churn Prediction/
-├── data/
-│   ├── dataset-training.csv
-│   └── dataset-testing.csv
-├── notebooks/
-│   └── churn_analysis.ipynb
-├── models/                 # generated when the notebook is run
-├── requirements.txt
-└── README.md
-```
+The Streamlit app in `app.py` trains and compares the three classifiers when it starts, then lets a visitor enter a customer profile and request a churn estimate. It uses the same training CSV and preprocessing approach as the notebook. The app does not require a pre-generated model file.
 
-## Run locally
+### Run the app locally
 
-Run from this project directory:
+From this project directory:
 
 ```bash
 python -m venv .venv
@@ -67,7 +57,32 @@ Activate the environment:
 source .venv/bin/activate
 ```
 
-Install dependencies and launch Jupyter:
+Install dependencies and start Streamlit:
+
+```bash
+pip install -r requirements.txt
+pip install streamlit
+streamlit run app.py
+```
+
+## Repository structure
+
+```text
+Customer Churn Prediction/
+├── app.py
+├── data/
+│   ├── dataset-training.csv
+│   └── dataset-testing.csv
+├── notebooks/
+│   └── churn_analysis.ipynb
+├── models/                 # generated when the notebook is run
+├── requirements.txt
+└── README.md
+```
+
+## Notebook setup
+
+To run the original analysis notebook, install the project requirements and launch Jupyter:
 
 ```bash
 pip install -r requirements.txt
@@ -82,6 +97,10 @@ Accuracy is reported alongside precision, recall, and F1 score. Recall is partic
 
 A performance gap between the internal holdout and separate test data may indicate distribution shift, data quality differences, or overfitting. Near-perfect scores should be investigated rather than accepted at face value.
 
+## Limitations
+
+This is an educational demonstration. Predictions reflect the supplied dataset and model assumptions; they are not guarantees of future customer behaviour and should not be the sole basis for business decisions.
+
 ## Tech stack
 
-Python • Pandas • NumPy • Matplotlib • Scikit-learn • Joblib • Jupyter Notebook
+Python • Pandas • NumPy • Matplotlib • Scikit-learn • Joblib • Jupyter Notebook • Streamlit
