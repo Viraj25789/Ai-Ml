@@ -1,6 +1,10 @@
 name: Book Price Intelligence Scheduled Pipeline
 
 on:
+  push:
+    paths:
+      - "Data-Analytics/Book Price Intelligence/version_4/**"
+      - ".github/workflows/book-price-intelligence-scheduled.yml"
   schedule:
     - cron: "15 3 * * *"
   workflow_dispatch:
