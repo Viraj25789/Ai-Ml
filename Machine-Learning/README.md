@@ -8,7 +8,7 @@ This folder contains educational machine-learning projects covering classificati
 |---|---|---|
 | [Car Price Prediction](Car%20Price%20Prediction/) | Regression | Ford used-car price estimation with a preprocessing and regression pipeline |
 | [Customer Churn Intelligence](Customer%20Churn%20Intelligence/) | Classification + EDA | Telco customer churn patterns and a Logistic Regression baseline |
-| [Customer Churn Prediction](Customer%20Churn%20Prediction/) | Classification | Comparison of Logistic Regression, Decision Tree and Random Forest |
+| [Customer Churn Prediction](Customer%20Churn%20Prediction/) · [Interactive app source](Customer%20Churn%20Prediction/app.py) | Classification | Comparison of Logistic Regression, Decision Tree and Random Forest, with a Streamlit prediction demo |
 | [Heart Disease Prediction](Heart_Disease_Prediction/) | Classification | Educational model pipeline and Streamlit demonstration |
 
 ## Why there are two churn projects
