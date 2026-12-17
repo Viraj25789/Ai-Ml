@@ -1,6 +1,10 @@
 name: Crypto Market Pipeline Scheduled Run
 
 on:
+  push:
+    paths:
+      - "Data-Analytics/Crypto Market Pipeline/version_2/**"
+      - ".github/workflows/crypto-market-pipeline-scheduled.yml"
   schedule:
     - cron: "45 3 * * *"
   workflow_dispatch:
