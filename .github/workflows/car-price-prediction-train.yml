@@ -1,0 +1,59 @@
+name: Ford Car Price Model Training
+
+on:
+  push:
+    paths:
+      - "Machine-Learning/Car Price Prediction/**"
+      - ".github/workflows/car-price-prediction-train.yml"
+  schedule:
+    - cron: "30 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ford-car-price-model-training
+  cancel-in-progress: false
+
+jobs:
+  train-and-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Machine-Learning/Car Price Prediction
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: "Machine-Learning/Car Price Prediction/requirements.txt"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run model tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Train and evaluate model
+        run: |
+          python train.py | tee training_report.txt
+          test -s models/ford_price_model.joblib
+          test -s training_report.txt
+
+      - name: Upload trained model and evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ford-car-price-model-${{ github.run_number }}
+          path: |
+            Machine-Learning/Car Price Prediction/models/ford_price_model.joblib
+            Machine-Learning/Car Price Prediction/training_report.txt
+          if-no-files-found: error
+          retention-days: 30
