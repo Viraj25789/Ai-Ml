@@ -9,8 +9,8 @@ This repository contains independent projects, not one combined web application.
 | RetailIQ v4 | [Live demo](https://3n8ydxzcetya44d2igw85x.streamlit.app/) · [Streamlit Community Cloud](https://share.streamlit.io/) | `Data-Analytics/RetailIQ/retailiq_4/app.py` | Generates its synthetic SQLite database when missing. Groq is optional; add `GROQ_API_KEY` as a secret only if enabling the optional LLM fallback. |
 | VidBrain | [Live demo](https://hhq5vnpgvfnttshni3fgrl.streamlit.app/) · [Streamlit Community Cloud](https://share.streamlit.io/) | `AI-Projects/VidBrain/app.py` | Requires `GROQ_API_KEY` in Streamlit Secrets. Videos must have accessible transcripts. |
 | Heart Disease Prediction | [Live demo](https://hpgamp6ntx2a3erhvh9gqc.streamlit.app/) · [Streamlit Community Cloud](https://share.streamlit.io/) | `Machine-Learning/Heart_Disease_Prediction/app.py` | Uses the repository-root `requirements.txt`; trains the model from the included dataset when the model file is missing. Educational demonstration only, not for medical decisions. |
-| Crypto Market Pipeline | Run locally / scheduled job | Project README entry point | A data pipeline rather than a visitor-facing web app. A scheduled host can be added if recurring data collection is needed. |
-| Book Price Intelligence | Run locally | Version 4 README entry point | Scraping workflow; check target-site rules and availability before scheduling. |
+| Crypto Market Pipeline | [Scheduled GitHub Actions](https://github.com/Viraj25789/Ai-Ml/actions/runs/50019452342) | `.github/workflows/crypto-market-pipeline-scheduled.yml` | Daily workflow; outputs are downloadable run artifacts, not a live dashboard. |
+| Book Price Intelligence | [Scheduled GitHub Actions](https://github.com/Viraj25789/Ai-Ml/actions/runs/50019445461) | `.github/workflows/book-price-intelligence-scheduled.yml` | Daily workflow; outputs are downloadable run artifacts. Scraping remains subject to target-site rules and availability. |
 | Other ML/data experiments | Run locally | Each project README | Some are notebooks, scripts or experiments rather than hosted web applications. |
 
 ## Streamlit Community Cloud setup
