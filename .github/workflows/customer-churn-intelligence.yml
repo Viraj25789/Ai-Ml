@@ -5,6 +5,8 @@ on:
     paths:
       - "Machine-Learning/Customer Churn Intelligence/**"
       - ".github/workflows/customer-churn-intelligence.yml"
+  schedule:
+    - cron: "0 5 1 * *"
   pull_request:
     paths:
       - "Machine-Learning/Customer Churn Intelligence/**"
@@ -33,3 +35,19 @@ jobs:
           pip install nbconvert
       - name: Execute analysis notebook
         run: jupyter nbconvert --to notebook --execute --inplace notebooks/01_data_understanding.ipynb --ExecutePreprocessor.timeout=300
+
+      - name: Verify generated outputs
+        run: |
+          test -s models/churn_logistic_model.pkl
+          test -s data/processed/telco_churn_clean.csv
+
+      - name: Upload trained model and analysis outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: customer-churn-intelligence-${{ github.run_number }}
+          path: |
+            Machine-Learning/Customer Churn Intelligence/models/churn_logistic_model.pkl
+            Machine-Learning/Customer Churn Intelligence/data/processed/telco_churn_clean.csv
+            Machine-Learning/Customer Churn Intelligence/notebooks/01_data_understanding.ipynb
+          if-no-files-found: error
+          retention-days: 30
