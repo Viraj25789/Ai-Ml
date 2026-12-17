@@ -72,7 +72,7 @@ The app loads the saved model when available. If no model file exists, it trains
 
 ## Deploy the demo
 
-The app is hosted on Streamlit Community Cloud from the repository `Viraj25789/Ai-Ml`:
+To deploy the app on Streamlit Community Cloud, use the repository `Viraj25789/Ai-Ml` with these settings:
 
 - Entry file: `Machine-Learning/Car Price Prediction/app.py`
 - Branch: `main`
