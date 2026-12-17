@@ -4,36 +4,54 @@ An exploratory data analysis and machine-learning project that studies customer 
 
 ## Project objective
 
-Customer churn is the percentage of customers who stop using a service. The goal of this project is to understand which customer and service characteristics are associated with churn, prepare the data, and evaluate a classification model.
+Customer churn is the percentage of customers who stop using a service. The goal is to understand which customer and service characteristics are associated with churn, prepare the data, and evaluate a classification model.
 
 ## Dataset
 
 The project uses the Telco Customer Churn CSV stored in `data/WA_Fn-UseC_-Telco-Customer-Churn.csv`.
 
-The dataset contains customer, account, service, billing, and churn information. Examples of analyzed fields include:
-
-- Customer tenure and monthly charges
-- Contract type and payment method
-- Internet and phone services
-- Total charges
-- Churn label (`Yes` / `No`)
-
-The `customerID` field is an identifier and is excluded from model features.
+The dataset contains customer, account, service, billing, and churn information. Examples include tenure, monthly charges, contract type, payment method, internet service, and total charges. The `customerID` field is an identifier and is excluded from model features.
 
 ## Workflow
 
-1. **Understand the data** — inspect shape, columns, data types, missing values, unique values, duplicates, and churn distribution.
-2. **Clean the data** — convert `TotalCharges` to numeric and handle blank values.
-3. **Explore churn patterns** — compare churn across contract types, tenure groups, and monthly charges.
-4. **Prepare features** — separate the target from input features and use a stratified train/test split.
-5. **Preprocess and train** — impute missing values, one-hot encode categorical features, and train Logistic Regression in a Scikit-learn pipeline.
-6. **Evaluate** — review accuracy, precision, recall, F1 score, and the confusion matrix.
-7. **Save the model** — export the fitted pipeline to `models/churn_logistic_model.pkl`.
+1. Inspect shape, columns, data types, missing values, duplicates, and churn distribution.
+2. Convert `TotalCharges` to numeric and handle blank values.
+3. Explore churn patterns across contract type, tenure, and monthly charges.
+4. Split features and target using a stratified 80/20 train/test split.
+5. Impute missing values and one-hot encode categorical features inside a Scikit-learn pipeline.
+6. Train Logistic Regression and evaluate accuracy, precision, recall, F1 score, and confusion matrix.
+7. Save the complete fitted pipeline from the notebook to `models/churn_logistic_model.pkl`.
+
+## Interactive Streamlit demo
+
+The `app.py` file adds an interactive demonstration alongside the original notebook. It shows churn distribution, churn rate by contract type, holdout metrics, a confusion matrix, and a customer-profile form that estimates churn probability.
+
+The app retrains the Logistic Regression pipeline from the included source CSV when it starts. It does not require a committed model artifact.
+
+### Deploy on Streamlit Community Cloud
+
+- Repository: `Viraj25789/Ai-Ml`
+- Branch: `main`
+- Main file path: `Machine-Learning/CustomerChurnIntelligence/app.py`
+
+The deployment launcher executes this original app from the project folder. Its separate `requirements.txt` is stored beside the launcher.
+
+### Run locally
+
+From the repository root:
+
+```bash
+pip install -r "Machine-Learning/CustomerChurnIntelligence/requirements.txt"
+streamlit run "Machine-Learning/CustomerChurnIntelligence/app.py"
+```
+
+To run the original notebook, install the notebook dependencies from this project's `requirements.txt`, launch Jupyter from the project folder, and open `notebooks/01_data_understanding.ipynb`.
 
 ## Repository structure
 
 ```text
 Customer Churn Intelligence/
+├── app.py
 ├── data/
 │   ├── WA_Fn-UseC_-Telco-Customer-Churn.csv
 │   └── processed/
@@ -42,63 +60,13 @@ Customer Churn Intelligence/
 │   └── churn_logistic_model.pkl
 ├── notebooks/
 │   └── 01_data_understanding.ipynb
-├── requirements.txt
-└── README.md
+└── requirements.txt
 ```
 
-## Run locally
+## Evaluation and limitations
 
-Run these commands from this project directory:
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment:
-
-**Windows**
-```bash
-.venv\\Scripts\\activate
-```
-
-**macOS / Linux**
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Launch Jupyter:
-
-```bash
-jupyter notebook
-```
-
-Open `notebooks/01_data_understanding.ipynb` and run the cells from top to bottom. The notebook uses relative paths, so keep the project folder structure unchanged.
-
-## Evaluation
-
-The notebook evaluates the Logistic Regression pipeline on a stratified 80/20 split using:
-
-- Accuracy
-- Precision
-- Recall
-- F1 score
-- Confusion matrix
-
-These metrics should be considered together: accuracy alone can hide weak detection of the minority churn class.
-
-## Current scope and limitations
-
-- This repository currently contains a notebook-based analysis and a saved Logistic Regression pipeline; it does not include a deployed web application.
-- The saved model is generated by running the notebook. Re-run the notebook if the data or preprocessing workflow changes.
-- The analysis identifies patterns and predictive associations. It does not establish that a particular service feature causes churn.
-- Model performance should be rechecked on fresh, representative customer data before any business use.
+Metrics describe the held-out portion of this dataset, not guaranteed performance on future customers. Churn patterns are predictive associations and do not prove that a service feature causes churn. This is an educational portfolio project, not a production decision system.
 
 ## Tech stack
 
-Python • Pandas • NumPy • Matplotlib • Seaborn • Scikit-learn • Joblib • Jupyter Notebook
+Python • Pandas • NumPy • Matplotlib • Seaborn • Scikit-learn • Joblib • Jupyter Notebook • Streamlit
