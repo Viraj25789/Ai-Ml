@@ -121,6 +121,10 @@ The tests cover media and index paths, batched embedding-index creation, similar
 - Model answers are generated text and may still be inaccurate. Check the cited video and timestamp against the original lesson.
 - This project is intended as a learning/demo application, not as a source of authoritative educational assessment.
 
+## Deployment status
+
+This version is a local-first pipeline, not a hosted web application. It depends on a local FFmpeg installation, Whisper transcription, an Ollama server, and locally downloaded language/embedding models. The repository does not contain a web UI or a prebuilt transcript index. A reliable free cloud deployment would require a separate hosted inference setup and media-storage design, so this project remains runnable locally rather than exposing a non-functional public URL.
+
 ## Tech stack
 
 Python, OpenAI Whisper, FFmpeg, Ollama, bge-m3, llama3.2, Pandas, NumPy, Scikit-learn, Joblib and Requests.
