@@ -1,0 +1,60 @@
+name: Book Price Intelligence Scheduled Pipeline
+
+on:
+  schedule:
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: book-price-intelligence-pipeline
+  cancel-in-progress: false
+
+jobs:
+  collect-clean-analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Data-Analytics/Book Price Intelligence/version_4
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: "Data-Analytics/Book Price Intelligence/version_4/requirements.txt"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Scrape book catalog
+        run: |
+          python scraper.py
+          test -s data/raw_books.csv
+
+      - name: Clean and load SQLite database
+        run: |
+          python cleaner.py
+          test -s data/clean_books.csv
+          test -s data/ecommerce_catalog.db
+
+      - name: Generate executive report
+        run: |
+          python analysis.py | tee data/executive_report.txt
+          test -s data/executive_report.txt
+
+      - name: Upload catalog snapshot and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-price-intelligence-${{ github.run_number }}
+          path: Data-Analytics/Book Price Intelligence/version_4/data/
+          if-no-files-found: error
+          retention-days: 14
