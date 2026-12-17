@@ -1,11 +1,8 @@
-
 # Book Price Intelligence Pipeline
 
 An end-to-end Python data analytics project that collects book catalog data, cleans and validates records, stores them in SQLite, and generates business insights using Pandas and SQL.
 
 ## Project Overview
-
-This project demonstrates a practical data pipeline using a real-world style workflow:
 
 1. Extract book information from Books to Scrape.
 2. Clean prices, ratings, titles, and stock information.
@@ -13,6 +10,7 @@ This project demonstrates a practical data pipeline using a real-world style wor
 4. Store the latest catalog in SQLite.
 5. Analyze prices, ratings, and stock availability.
 6. Generate an executive summary report.
+7. Explore the latest catalog through an optional Streamlit dashboard.
 
 ## Architecture
 
@@ -39,158 +37,77 @@ Books to Scrape Website
          v
     analysis.py
          |
-         v
-  Business Insights
+         +------> Business Insights
+         |
+         +------> Streamlit Dashboard (app.py)
 ```
 
 ## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Pipeline development |
-| Requests | HTTP requests |
-| BeautifulSoup | HTML parsing |
-| Pandas | Data cleaning and analysis |
-| SQLite | Data storage |
-| SQL | Data retrieval |
-| Pytest | Automated testing |
+Python, Requests, BeautifulSoup, Pandas, SQLite, SQL, Pytest and Streamlit.
 
-## Project Structure
+## Run the original pipeline
 
-```text
-version_4/
-│
-├── data/
-│   ├── raw_books.csv
-│   ├── clean_books.csv
-│   └── ecommerce_catalog.db
-│
-├── scraper.py
-├── cleaner.py
-├── database.py
-├── analysis.py
-├── test_pipeline.py
-├── requirements.txt
-└── README.md
-```
-
-## Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Viraj25789/Ai-Ml.git
-```
-
-### 2. Navigate to the project
-
-```bash
-cd Ai-Ml
-cd "Data-Analytics/Book Price Intelligence/version_4"
-```
-
-### 3. Create a virtual environment
-
-```bash
-python -m venv venv
-```
-
-Activate it on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-### 4. Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run the Pipeline
-
-Execute these commands in order from the `version_4` directory.
-
-**Step 1 — Extract data**
+Run the existing workflow in order:
 
 ```bash
 python scraper.py
-```
-
-Scrapes five catalog pages and saves the results to `data/raw_books.csv`.
-
-**Step 2 — Clean and store data**
-
-```bash
 python cleaner.py
-```
-
-Validates records, exports the cleaned CSV, and refreshes the SQLite database.
-
-**Step 3 — Generate analysis**
-
-```bash
 python analysis.py
 ```
 
-Generates a report containing catalog statistics, inventory availability, price extremes, and price-rating correlation.
-
-## Run Tests
+Run tests:
 
 ```bash
 pytest -v
 ```
 
-The test suite checks:
+## Run the interactive dashboard
 
-- Price and rating conversion.
-- Stock status conversion.
-- Invalid record removal.
-- Missing column validation.
-- Empty dataset handling.
-- Database insertion.
-- Duplicate prevention.
-- Data preservation after invalid input.
-- Scraper HTML parsing, CSV export, failed-page handling and page-count validation.
+The dashboard reuses the existing scraper, cleaner, database and analysis modules. It supports collecting a selected number of catalog pages, summary metrics, inventory analysis, rating-based price summaries, catalog filters and CSV export.
 
-## Database Design
+For local setup, install the dashboard dependencies:
 
-The SQLite database contains a `books` table.
+```bash
+pip install -r ../../BookPriceIntelligence/requirements.txt
+```
 
-| Column | Description |
-|---|---|
-| id | Unique book record ID |
-| title | Book title |
-| price_gbp | Book price |
-| rating | Rating from 1 to 5 |
-| in_stock | Availability status |
-| extracted_at | Database insertion timestamp |
+Then run the dashboard from this directory:
 
-Database constraints protect price, rating, and stock values.
+```bash
+streamlit run app.py
+```
 
-## Key Business Questions
+For Streamlit Community Cloud, use this deployment entry point:
 
-This project helps answer:
+```text
+Data-Analytics/BookPriceIntelligence/app.py
+```
 
-1. What is the average and median book price?
-2. Which books are the cheapest and most expensive?
-3. How many books are currently available?
-4. What is the average price for each rating?
-5. Is there a linear relationship between price and rating?
+## Data source and limitations
 
-## Data Source
+[Books to Scrape](https://books.toscrape.com/) is a demonstration bookstore intended for practicing web scraping. Prices are displayed in GBP. The dashboard shows the latest collected snapshot, not guaranteed real-time commercial retail prices.
 
-[Books to Scrape](https://books.toscrape.com/)
+## Project structure
 
-A demonstration e-commerce website intended for practicing web scraping.
-
-## Future Improvements
-
-- Add scheduled data collection.
-- Track historical price changes.
-- Create interactive dashboards.
-- Add more detailed SQL analysis.
-- Monitor catalog changes over time.
+```text
+version_4/
+├── data/
+├── scraper.py
+├── cleaner.py
+├── database.py
+├── analysis.py
+├── app.py
+├── test_pipeline.py
+├── test_scraper.py
+└── requirements.txt
+```
 
 ## Author
 
