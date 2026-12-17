@@ -1,12 +1,11 @@
-"""Deployment entry point for the Ford Car Price Prediction demo.
-
-The original project remains in its existing folder. This wrapper uses a
-space-free deployment path so Streamlit can resolve its local requirements.txt.
-"""
-import sys
+"""Run the original Ford prediction app from this deployment-safe folder."""
+import runpy
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent / "Car Price Prediction"
-sys.path.insert(0, str(PROJECT_DIR))
+APP_FILE = PROJECT_DIR / "app.py"
 
-import app  # noqa: E402,F401
+if not APP_FILE.is_file():
+    raise FileNotFoundError(f"Original Ford app was not found: {APP_FILE}")
+
+runpy.run_path(str(APP_FILE), run_name="__main__")
