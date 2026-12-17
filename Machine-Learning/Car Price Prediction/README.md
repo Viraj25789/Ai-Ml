@@ -39,6 +39,7 @@ Car Price Prediction/
 │   └── test_train.py
 ├── main.ipynb              # Exploratory analysis
 ├── train.py                # Reproducible model pipeline
+├── app.py                  # Streamlit prediction demo
 ├── requirements.txt
 └── README.md
 ```
@@ -58,6 +59,26 @@ Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
+
+## Run the interactive demo
+
+Install the project dependencies, then run:
+
+```bash
+streamlit run app.py
+```
+
+The app loads the saved model when available. If no model file exists, it trains the existing pipeline from `data/ford.csv` on first startup and caches the result for the session. No API key is required.
+
+## Deploy the demo
+
+The app is hosted on Streamlit Community Cloud from the repository `Viraj25789/Ai-Ml`:
+
+- Entry file: `Machine-Learning/Car Price Prediction/app.py`
+- Branch: `main`
+- Dependency file: repository-root `requirements.txt`
+
+See the repository's `DEPLOYMENT_GUIDE.md` for the setup steps. Publish a live URL here only after the public app has been tested.
 
 ## Train the model
 
