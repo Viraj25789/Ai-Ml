@@ -24,7 +24,7 @@ See the [Machine Learning project index](Machine-Learning/README.md).
 |---|---|---|---|
 | [Customer Churn Intelligence](Machine-Learning/Customer%20Churn%20Intelligence/) | Churn analysis and leakage-aware preprocessing/model pipeline | Python, Pandas, Scikit-learn | [Live app](https://nz7dd3uw6nrx79egne9ayn.streamlit.app/) |
 | [Customer Churn Prediction](Machine-Learning/Customer%20Churn%20Prediction/) | Classification model comparison and imbalanced-data evaluation | Python, Pandas, Scikit-learn | [Live app](https://kngrtjevnw9mbd9uovjqlm.streamlit.app/) |
-| [Car Price Prediction](Machine-Learning/Car%20Price%20Prediction/) | Ford used-car price regression with numeric and categorical preprocessing | Python, Pandas, Scikit-learn | Deployment previously verified; see project README |
+| [Car Price Prediction](Machine-Learning/Car%20Price%20Prediction/) | Ford used-car price regression with numeric and categorical preprocessing | Python, Pandas, Scikit-learn | Local demo instructions only; no current public deployment |
 | [Heart Disease Prediction](Machine-Learning/Heart_Disease_Prediction/) | Educational classification pipeline and Streamlit interface | Python, Scikit-learn, Streamlit | [Live app](https://hpgamp6ntx2a3erhvh9gqc8.streamlit.app/) |
 
 ### AI & Generative AI
