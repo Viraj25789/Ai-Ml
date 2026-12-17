@@ -46,6 +46,18 @@ See the [Recommendation Systems project index](Recommendation%20Systems/README.m
 
 The repository contains independent apps and data projects. See the [deployment guide](DEPLOYMENT_GUIDE.md) for hosting options, entry-file paths, required secrets and deployment limitations. Add public demo links only after verifying the deployed app.
 
+## Automated project workflows
+
+These are scheduled data/model workflows, not public web applications. Each successful run stores its output as a GitHub Actions artifact.
+
+| Workflow | Schedule (UTC) | Latest verified run |
+|---|---|---|
+| [Book Price Intelligence](https://github.com/Viraj25789/Ai-Ml/actions/runs/50019445461) | Daily | Success |
+| [Crypto Market Pipeline](https://github.com/Viraj25789/Ai-Ml/actions/runs/50019452342) | Daily | Success |
+| [Ford Car Price Model Training](https://github.com/Viraj25789/Ai-Ml/actions/runs/50019729012) | Monthly | Success |
+| [Customer Churn Intelligence](https://github.com/Viraj25789/Ai-Ml/actions/runs/50019952546) | Monthly | Success |
+| [Customer Churn Prediction](https://github.com/Viraj25789/Ai-Ml/actions/runs/50020202394) | Monthly | Success |
+
 ## Skills demonstrated
 
 - **Programming:** Python
