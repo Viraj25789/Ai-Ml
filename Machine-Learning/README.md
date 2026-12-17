@@ -4,12 +4,12 @@ This folder contains educational machine-learning projects covering classificati
 
 ## Projects
 
-| Project | Problem type | Main focus |
-|---|---|---|
-| [Car Price Prediction](Car%20Price%20Prediction/) | Regression | Ford used-car price estimation with a preprocessing and regression pipeline |
-| [Customer Churn Intelligence](Customer%20Churn%20Intelligence/) | Classification + EDA | Telco customer churn patterns and a Logistic Regression baseline |
-| [Customer Churn Prediction](Customer%20Churn%20Prediction/) · [Interactive app source](Customer%20Churn%20Prediction/app.py) | Classification | Comparison of Logistic Regression, Decision Tree and Random Forest, with a Streamlit prediction demo |
-| [Heart Disease Prediction](Heart_Disease_Prediction/) | Classification | Educational model pipeline and Streamlit demonstration |
+| Project | Problem type | Main focus | Demo |
+|---|---|---|---|
+| [Car Price Prediction](Car%20Price%20Prediction/) | Regression | Ford used-car price estimation with a preprocessing and regression pipeline | Deployment previously verified; see project README |
+| [Customer Churn Intelligence](Customer%20Churn%20Intelligence/) | Classification + EDA | Telco churn patterns and a Logistic Regression baseline | [Live app](https://nz7dd3uw6nrx79egne9ayn.streamlit.app/) |
+| [Customer Churn Prediction](Customer%20Churn%20Prediction/) | Classification | Comparison of Logistic Regression, Decision Tree and Random Forest | [Live app](https://kngrtjevnw9mbd9uovjqlm.streamlit.app/) |
+| [Heart Disease Prediction](Heart_Disease_Prediction/) | Classification | Educational model pipeline and Streamlit demonstration | [Live app](https://hpgamp6ntx2a3erhvh9gqc8.streamlit.app/) |
 
 ## Why there are two churn projects
 
@@ -27,7 +27,7 @@ Keep their datasets, workflows and results separate when explaining them in inte
 3. Split training and holdout data before fitting preprocessing.
 4. Train a baseline model or compare models.
 5. Evaluate with metrics appropriate to the problem.
-6. Document limitations and avoid claiming performance that has not been measured.
+6. Document assumptions, limitations and measured results.
 
 ## Important note
 
